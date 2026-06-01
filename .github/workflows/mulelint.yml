@@ -1,0 +1,25 @@
+name: MuleLint
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Compliance Check
+        id: compliance
+        uses: mjjain/mulelint@main
+        with:
+          path: "."
+          threshold: "80"
+          post-comment: "true"
+
+      - name: Fail if non-compliant
+        if: steps.compliance.outputs.passed == 'false'
+        run: exit 1

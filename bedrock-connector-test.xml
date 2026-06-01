@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:anypoint-mq="http://www.mulesoft.org/schema/mule/anypoint-mq" xmlns:wsc="http://www.mulesoft.org/schema/mule/wsc"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ms-bedrock="http://www.mulesoft.org/schema/mule/ms-bedrock" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/ms-bedrock http://www.mulesoft.org/schema/mule/ms-bedrock/current/mule-ms-bedrock.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/wsc http://www.mulesoft.org/schema/mule/wsc/current/mule-wsc.xsd
+http://www.mulesoft.org/schema/mule/anypoint-mq http://www.mulesoft.org/schema/mule/anypoint-mq/current/mule-anypoint-mq.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="34316f0c-f4bf-4795-8fc3-24766fa7666a" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<anypoint-mq:config name="Anypoint_MQ_Config" doc:name="Anypoint MQ Config" doc:id="448f1dd2-0751-4a6d-a933-6e756510c6f2" >
+		<anypoint-mq:connection url="https://mq-eu-central-1.eu1.anypoint.mulesoft.com/api/v1/organizations/e0b4a150-f59b-46d4-ad25-5d98f9deb24a/environments/c210107c-b268-4a5e-bf77-0c8378308502" clientId="4eb0b58ac6db4cda91261594ccc7a984" clientSecret="7bC7c2F1E93345C382a1F2679Dc2e518" />
+	</anypoint-mq:config>
+	<flow name="bedrock-connector-testFlow" doc:id="f77c9a95-bf14-45fd-bd2e-16f954ed1daa" >
+		<http:listener doc:name="Listener" doc:id="726e139f-8360-4cf0-8375-619b8b818e96" config-ref="HTTP_Listener_config" path="/ai/test" />
+		<anypoint-mq:consume doc:name="Consume" doc:id="55838f1e-d87c-4105-9134-90fe54cecaf9" config-ref="Anypoint_MQ_Config" destination="gk-test" />
+	</flow>
+</mule>

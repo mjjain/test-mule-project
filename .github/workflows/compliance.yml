@@ -1,0 +1,29 @@
+name: MuleSoft Compliance Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Compliance Check
+        id: compliance
+        uses: mjjain/mule-compliance-action@main
+        with:
+          path: "."
+          threshold: "80"
+          post-comment: "true"
+
+      - name: Print results
+        if: always()
+        run: |
+          echo "Score: ${{ steps.compliance.outputs.score }}%"
+          echo "Grade: ${{ steps.compliance.outputs.grade }}"
+          echo "Passed: ${{ steps.compliance.outputs.passed }}"
+          echo "Rules: ${{ steps.compliance.outputs.total-rules }} checked, ${{ steps.compliance.outputs.total-passed }} passed, ${{ steps.compliance.outputs.total-failed }} failed"

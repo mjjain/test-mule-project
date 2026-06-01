@@ -1,4 +1,4 @@
-name: MuleSoft Compliance Check
+name: MuleLint
 
 on:
   pull_request:
@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run Compliance Check
+      - name: Run MuleLint
         id: compliance
-        uses: mjjain/mule-compliance-action@main
+        uses: mjjain/mulelint@main
         with:
           path: "."
           threshold: "80"

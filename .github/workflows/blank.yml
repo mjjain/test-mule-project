@@ -1,0 +1,23 @@
+name: MuleSoft Compliance Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Compliance Check
+        id: compliance
+        uses: mjjain/mule-compliance-action@main
+        with:
+          path: "."            # path to your Mule project
+          threshold: "80"      # minimum passing score (0-100)
+          post-comment: "true" # post results as a PR comment
+
+      - name: Fail if non-compliant
+        if: steps.compliance.outputs.passed == 'false'
+        run: exit 1

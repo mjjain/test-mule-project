@@ -14,7 +14,7 @@ jobs:
 
       - name: Run MuleLint
         id: compliance
-        uses: mjjain/mulelint@main
+        uses: trinitymuleworks/mulelint@main
         with:
           path: "."
           threshold: "80"

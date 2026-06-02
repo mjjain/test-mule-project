@@ -18,4 +18,18 @@ http://www.mulesoft.org/schema/mule/anypoint-mq http://www.mulesoft.org/schema/m
 		<http:listener doc:name="Listener" doc:id="726e139f-8360-4cf0-8375-619b8b818e96" config-ref="HTTP_Listener_config" path="/ai/test" />
 		<anypoint-mq:consume doc:name="Consume" doc:id="55838f1e-d87c-4105-9134-90fe54cecaf9" config-ref="Anypoint_MQ_Config" destination="gk-test" />
 	</flow>
+	<flow name="health-check-flow" doc:id="a1b2c3d4-e5f6-7890-abcd-ef1234567890" >
+		<http:listener doc:name="Health Check Listener" doc:id="b2c3d4e5-f6a7-8901-bcde-f12345678901" config-ref="HTTP_Listener_config" path="/health" />
+		<ee:transform doc:name="Health Response" doc:id="c3d4e5f6-a7b8-9012-cdef-123456789012">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	status: "UP",
+	timestamp: now()
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
 </mule>
